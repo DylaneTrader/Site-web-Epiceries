@@ -6,9 +6,11 @@
  * The headline text fades in on mount using a timeline.
  */
 import { useRef } from "react";
+import { useRouter } from "next/navigation";
 import { gsap, useGSAP, ScrollTrigger } from "@/lib/gsap-plugins";
 
 export default function HeroBanner() {
+  const router = useRouter();
   const sectionRef = useRef<HTMLElement>(null);
   const bgRef = useRef<HTMLDivElement>(null);
   const headlineRef = useRef<HTMLHeadingElement>(null);
@@ -73,11 +75,7 @@ export default function HeroBanner() {
         </p>
         <button
           ref={ctaRef}
-          onClick={() =>
-            document
-              .getElementById("catalog")
-              ?.scrollIntoView({ behavior: "smooth" })
-          }
+          onClick={() => router.push("/products")}
           className="mt-10 rounded-full bg-brand-500 px-8 py-3.5 text-base font-bold
                      text-white shadow-lg transition-colors hover:bg-brand-600"
         >
