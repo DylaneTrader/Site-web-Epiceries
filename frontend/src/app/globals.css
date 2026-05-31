@@ -1,0 +1,34 @@
+/* Tailwind directives */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --font-inter: "Inter", system-ui, sans-serif;
+    --font-playfair: "Playfair Display", Georgia, serif;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-stone-50 text-stone-900 antialiased;
+  }
+}
+
+@layer components {
+  /* Product card — GSAP will-change hint */
+  .product-card {
+    @apply relative overflow-hidden rounded-2xl bg-white shadow-sm;
+    will-change: transform;
+  }
+
+  /* Cart badge — GSAP animates the scale */
+  .cart-badge {
+    @apply absolute -top-1.5 -right-1.5 flex h-5 w-5 items-center justify-center
+           rounded-full bg-brand-500 text-[10px] font-bold text-white;
+    will-change: transform;
+  }
+}
