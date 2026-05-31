@@ -127,7 +127,7 @@ export default function ProductCard({ product, index = 0 }: ProductCardProps) {
       <div className="relative aspect-square overflow-hidden bg-stone-100">
         <img
           ref={imageRef}
-          src={product.image_url || "/placeholder-product.jpg"}
+          src={product.image_url || "/placeholder-product.svg"}
           alt={product.name}
           className="h-full w-full object-cover transition-none"
           data-product-image={product.id}
