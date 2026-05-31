@@ -89,7 +89,7 @@ export default function SupplierCTA() {
           {/* Image column */}
           <div className="cta-image relative h-80 overflow-hidden rounded-3xl shadow-2xl md:h-[460px]">
             <img
-              src="/spices-bottles.jpg"
+              src={process.env.NEXT_PUBLIC_IMG_BOTTLES || '/spices-bottles.jpg'}
               alt="Épices en bocaux"
               className="h-full w-full object-cover"
               style={{ willChange: "transform" }}

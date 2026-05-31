@@ -96,7 +96,7 @@ export default function SpiceMarketSection() {
         ref={bgRef}
         className="absolute inset-0 scale-110 bg-cover bg-center"
         style={{
-          backgroundImage: "url('/spices-market.jpg')",
+          backgroundImage: `url('${process.env.NEXT_PUBLIC_IMG_MARKET || '/spices-market.jpg'}')`,
           willChange: "transform",
         }}
       />
