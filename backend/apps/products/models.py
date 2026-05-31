@@ -19,8 +19,15 @@ class Category(models.Model):
 
 class Product(models.Model):
     id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
+    supplier = models.ForeignKey(
+        "suppliers.SupplierProfile",
+        null=True,
+        blank=True,
+        on_delete=models.SET_NULL,
+        related_name="products",
+    )
     category = models.ForeignKey(
-        Category, related_name="products", on_delete=models.PROTECT
+        Category, related_name="category_products", on_delete=models.PROTECT
     )
     name = models.CharField(max_length=200)
     slug = models.SlugField(unique=True)

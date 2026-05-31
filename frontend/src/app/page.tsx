@@ -28,7 +28,9 @@ async function getCategories(): Promise<Category[]> {
       { next: { revalidate: 600 } }
     );
     if (!res.ok) return [];
-    return res.json();
+    const data = await res.json();
+    // L'API peut retourner un objet paginé {results: [...]} ou un tableau direct
+    return Array.isArray(data) ? data : (data.results ?? []);
   } catch {
     return [];
   }
