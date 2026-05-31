@@ -71,9 +71,19 @@ WSGI_APPLICATION = "epices.wsgi.application"
 
 # ─── Database — Supabase PostgreSQL ──────────────────────────────────────────
 DATABASES = {
-    "default": env.db("DATABASE_URL")
+    "default": {
+        "ENGINE": "django.db.backends.postgresql",
+        "NAME": env("DB_NAME", default="postgres"),
+        "USER": env("DB_USER"),
+        "PASSWORD": env("DB_PASSWORD"),
+        "HOST": env("DB_HOST"),
+        "PORT": env("DB_PORT", default="6543"),
+        "CONN_MAX_AGE": 60,  # Session Mode port 5432 supporte les connexions persistantes
+        "OPTIONS": {
+            "sslmode": "require",
+        },
+    }
 }
-DATABASES["default"]["CONN_MAX_AGE"] = 60
 
 # ─── Cache — Redis ────────────────────────────────────────────────────────────
 CACHES = {
